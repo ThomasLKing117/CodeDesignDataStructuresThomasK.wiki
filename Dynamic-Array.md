@@ -48,6 +48,8 @@ N/A
 
 ### II. 2 User Interface
 
+![User Interface](https://i.imgur.com/LVKZjKh.gif)
+
 ### II. 3 Object Information
 
 - Class
