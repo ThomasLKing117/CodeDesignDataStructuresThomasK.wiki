@@ -14,7 +14,7 @@
 
 - **Problem Statement:** For this exercise you must create a binary tree class, plus a small application to test your implementation.
 
-- **Problem Specifications:**Your Binary Tree class must include functions for inserting a new value, finding a value, and removing a value from the tree. The Binary Tree class should be contained in its own source files (i.e., it is not appropriate to write your entire program within main.cpp) You will also need to create a program to visualize and test your binary tree. The program must allow the user to insert and remove values from the tree, and display all values in the tree.
+- **Problem Specifications:** Your Binary Tree class must include functions for inserting a new value, finding a value, and removing a value from the tree. The Binary Tree class should be contained in its own source files (i.e., it is not appropriate to write your entire program within main.cpp) You will also need to create a program to visualize and test your binary tree. The program must allow the user to insert and remove values from the tree, and display all values in the tree.
 
 ### I. 2 Input Information
 
