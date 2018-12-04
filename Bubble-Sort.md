@@ -1,4 +1,4 @@
-# Documentation Name
+# Bubble Sort
 
 |Thomas King				|
 |-----------				|
