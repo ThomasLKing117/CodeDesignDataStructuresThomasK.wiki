@@ -36,33 +36,86 @@ N/A
 
 ### II. 1 System Architecture
 
+|Class TreeNode
+|-|
+|+ TreeNode(int value)
+
+|Class BinaryTree
+|-|
+|- bool findNode(int a_nSearchValue, TreeNode** ppOutNode, TreeNode** ppOutParent)
+|+ bool isEmpty() const
+|+ void insert(int a_nValue)
+|+ void remove(int a_nValue)
+|+ TreeNode* find(int a_nValue)
+
 ### II. 2 User Interface
+
+![User Interface](https://i.imgur.com/Bl2VEnC.gif)
 
 ### II. 3 Object Information
 
 - Class
-	- **Name:**
-	- **Description:**
-	- **Base Class:**
+	- **Name:** TreeNode
+	- **Description:** The nodes that make up the binary tree
+	- **Base Class:** N/A
 	- **Class Attributes:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
+		- **Name:** m_value
+			- **Description:** The value inserted inside the Tree node
+			- **Type:** int
+			- **Range:** any integer value
+		- **Name:** m_left
+			- **Description:** The left of the current node
+			- **Type:** TreeNode*
+			- **Range:** The node to the left of the current node
+		- **Name:** m_Right
+			- **Description:** The right of the current node
+			- **Type:** TreeNode*
+			- **Range:** The node to the right of the current node
+	- **Class Operations:** N/A
+
+- Class
+	- **Name:** BinaryTree
+	- **Description:** The tree made up of nodes
+	- **Base Class:** N/A
+	- **Class Attributes:**
+		- **Name:** m_pRoot
+			- **Description:** It is the root of all the nodes
+			- **Type:** TreeNode*
+			- **Range:** any integer value
 	- **Class Operations:**
-		- **prototype:**
+		- **prototype:** bool findNode(int a_nSearchValue, TreeNode** ppOutNode, TreeNode** ppOutParent)
+			- **Description:** is used to find a specific node
+			- **Pre-Conditions:**
+				- a node is created and in the tree
+			- **Post-Conditions:**
+				- find the node
+			- **Visibility:** Private
+		- **prototype:** bool isEmpty() const
+			- **Description:** see if the tree is empty
+			- **Pre-Conditions:**
+				- a tree is created
+			- **Post-Conditions:**
+				- returns true if tree is empty
+			- **Visibility:** Public
+		- **prototype:** void insert(int a_nValue)
+			- **Description:** inserts node
+			- **Pre-Conditions:**
+				- node is in tree
+			- **Post-Conditions:**
+				- inserts specified node
+			- **Visibility:** Public
+		- **prototype:** void remove(int a_nValue)
+			- **Description:** removes node
+			- **Pre-Conditions:**
+				- node is in tree
+			- **Post-Conditions:**
+				- removes specified node
+			- **Visibility:** Public
+		- **prototype:** TreeNode* find(int a_nValue)
 			- **Description:**
 			- **Pre-Conditions:**
 			- **Post-Conditions:**
-			- **Visibility:**
+			- **Visibility:** Public
 
 ## III. Source Code
 
@@ -82,6 +135,21 @@ TreeNode::TreeNode(int value)
 BinaryTree.cpp
 
 ```c++
+
+BinaryTree::BinaryTree()
+{
+	m_pRoot = nullptr;
+}
+
+bool BinaryTree::isEmpty() const
+{
+	//checks to see if the root is null
+	if (m_pRoot == nullptr)
+	{
+		return true;
+	}
+	return false;
+}
 
 void BinaryTree::insert(int a_nValue)
 {
