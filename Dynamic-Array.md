@@ -52,13 +52,13 @@ N/A
 
 ### II. 3 Object Information
 
-- Class
-	- **Name:**
-	- **Description:**
-	- **Base Class:**
+- Templated`<T>` Class
+	- **Name:** DynamicArray
+	- **Description:** It is a templated class that stores values and is on run time expandable array
+	- **Base Class:** N/A
 	- **Class Attributes:**
 		- **Name:** data
-			- **Description:** pointer for the array
+			- **Description:** The pointer is the array
 			- **Type:** `<T>`*
 			- **Range:** any value of the specified type
 		- **Name:** allocatedSpace
@@ -72,7 +72,7 @@ N/A
 	- **Class Operations:**
 		- **prototype:** DynamicArray()
 			- **Description:** Default Constructor
-			- **Pre-Conditions:** 
+			- **Pre-Conditions:**
 				- DynamicArray created
 			- **Post-Conditions:**
 				- N/A
