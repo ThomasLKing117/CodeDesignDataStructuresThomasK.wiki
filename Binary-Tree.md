@@ -1,4 +1,4 @@
-# Documentation Name
+# Binary Tree
 
 |Thomas King				|
 |-----------				|
