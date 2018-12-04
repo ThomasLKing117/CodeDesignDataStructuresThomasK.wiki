@@ -1,4 +1,4 @@
-# Documentation Name
+# Dynamic Array
 
 |Thomas King				|
 |-----------				|
