@@ -64,7 +64,7 @@ N/A
 |+ bool operator ==(const Iterator`<Type>`&) const
 |+ bool operator !=(const Iterator`<Type>`&) const
 
-|Templated`<Type>` class LinkedList
+|Templated`<Type>` Class LinkedList
 |-|
 |- void copyList(const LinkedList`<Type>`&)
 |# int mCount
@@ -88,7 +88,7 @@ N/A
 |+ LinkedList(const LinkedList`<Type>`&)
 |+ ~LinkedList()
 
-|Templated`<Type>` class Unordered Linked List
+|Templated`<Type>` Class Unordered Linked List : LinkedList
 |-|
 |+ bool search(const `Type`&) const override
 |+ void insertFirst(const `Type`&) override
