@@ -95,7 +95,7 @@ N/A
 |+ void insertLast(const `Type`&) override
 |+ void deleteNode(const `Type`&) override
 
-|int main
+|int main ()
 |-|
 
 ### II. 2 User Interface
