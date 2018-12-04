@@ -12,7 +12,7 @@
 
 - **Name:** Dynamic Array
 
-- **Problem Statement:** Create a templated Dynamic Array 
+- **Problem Statement:** Create a templated Dynamic Array
 
 - **Problem Specifications:** The Dynamic Array should multiply in size once the user inserts something beyond the current size of the array
 
@@ -38,7 +38,7 @@ N/A
 |- allocatedSpace
 |- usedSpace
 |+ DynamicArray()
-|+ void CreateArray(int initializeSize)
+|+ void CreateArray(int initialSize)
 |+ void InsertLast(`<T>`)
 |+ void DeleteLast()
 |+ `<T>` getData(`<T>`)
@@ -57,24 +57,56 @@ N/A
 	- **Description:**
 	- **Base Class:**
 	- **Class Attributes:**
-		- **Name:**
+		- **Name:** data
+			- **Description:** pointer for the array
+			- **Type:** `<T>`*
+			- **Range:** any value of the specified type
+		- **Name:** allocatedSpace
 			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
+			- **Type:** int
+			- **Range:** any integer value
+		- **Name:** usedSpace
 			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
+			- **Type:** int
+			- **Range:** any integer value
 	- **Class Operations:**
-		- **prototype:**
-			- **Description:**
-			- **Pre-Conditions:**
+		- **prototype:** DynamicArray()
+			- **Description:** Default Constructor
+			- **Pre-Conditions:** 
+				- DynamicArray created
 			- **Post-Conditions:**
-			- **Visibility:**
+				- N/A
+			- **Visibility:** Public
+		- **prototype:** void CreateArray(int initialSize)
+			- **Description:** This sets the starting size of the array
+			- **Pre-Conditions:**
+				- Dynamic Array created
+			- **Post-Conditions:**
+				- sets size
+			- **Visibility:** Public
+		- **prototype:** void InsertLast(`T`)
+			- **Description:** inserts value last
+			- **Pre-Conditions:**
+				- Dynamic Array created
+			- **Post-Conditions:**
+				- inserts the value last in the array
+			- **Visibility:** Public
+		- **prototype:** void DeleteLast()
+			- **Description:** Deletes the last value in the array
+			- **Pre-Conditions:**
+				- Dynamic Array with values inserted
+			- **Post-Conditions:**
+				- Deletes the last value
+			- **Visibility:** Public
+		- **prototype:** `T` getData(`T`)
+			- **Description:** returnsthe value of the specified index
+			- **Pre-Conditions:**
+				- Dynamic Array created with values
+			- **Post-Conditions:**
+				- returns the value of the index
+			- **Visibility:** Public
+
+
 
 ## III. Source Code
 
