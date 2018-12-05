@@ -49,7 +49,6 @@ N/A
 |+ virtual void takeDamage(float) = 0
 |+ float getHealth()
 |+ virtual void fight(Character&, int) = 0
-|+ aie::Texture* charTexture
 |+ bool isAlive()
 |+ Character()
 
@@ -61,9 +60,6 @@ N/A
 |- int defenseLVL
 |- int accLVL
 |- int strengthLVL
-
-|Class Enemy : public Character
-|-|
 |+ void takeDamage(float) override
 |+ void fight(Character&, int) override
 |+ void viewStats()
@@ -72,6 +68,12 @@ N/A
 |+ AssignStartingPoints(int)
 |+ bool upgrade(int)
 |+ int viewgold()
+
+|Class Enemy : public Character
+|-|
+|+ void takeDamage(float) override
+|+ void fight(Character&, int attack) override
+|+ Enemy()
 
 |Class newGameClass
 |-|
@@ -87,100 +89,224 @@ N/A
 ### II. 3 Object Information
 
 - Class
-	- **Name:**
-	- **Description:**
-	- **Base Class:**
+	- **Name:** Character
+	- **Description:** The base class for Hero and enemy
+	- **Base Class:** N/A
 	- **Class Attributes:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
+		- **Name:** name
+			- **Description:** Used for the users name
+			- **Type:** string
+			- **Range:** any character value
+		- **Name:** mHealth
+			- **Description:** The users health
+			- **Type:** float
+			- **Range:** any integer value
+		- **Name:** mDefense
+			- **Description:** The users defense
+			- **Type:** float
+			- **Range:** any integer value
+		- **Name:** mStrength
+			- **Description:** The users strength
+			- **Type:** float
+			- **Range:** any integer value
+		- **Name:** mAcuracy
+			- **Description:** The users Accuracy
+			- **Type:** Accuracy
+			- **Range:** any integer value between specified values
+		- **Name:** listofattacks[3]
+			- **Description:** The users usable Attacks
+			- **Type:** Attack
+			- **Range:** any Attacks
 	- **Class Operations:**
-		- **prototype:**
-			- **Description:**
+		- **prototype:** virtual void takeDamage(float) = 0
+			- **Description:** How the Character loses health
 			- **Pre-Conditions:**
+				- Character class is made
 			- **Post-Conditions:**
-			- **Visibility:**
+				- Character loses specified health
+			- **Visibility:** Public
+		- **prototype:** float getHealth()
+			- **Description:** returns the Characters current health
+			- **Pre-Conditions:**
+				- Character created
+			- **Post-Conditions:**
+				- Shows Characters health
+			- **Visibility:** Public
+		- **prototype:** virtual void fight(Character&, int) = 0
+			- **Description:** How characters fight
+			- **Pre-Conditions:**
+				- Two Charcters created
+			- **Post-Conditions:**
+				- The two cahracters fight
+			- **Visibility:** Public
+		- **prototype:** bool isAlive()
+			- **Description:** Checks if the Character Health is greater than 0
+			- **Pre-Conditions:**
+				- Character created
+			- **Post-Conditions:**
+				- returns true or false depending on characters state
+			- **Visibility:** Public
+		- **prototype:** Character()
+			- **Description:** Default constructor
+			- **Pre-Conditions:**
+				- Character created
+			- **Post-Conditions:**
+				- N/A
+			- **Visibility:** Public
 
 - Class
-	- **Name:**
-	- **Description:**
-	- **Base Class:**
+	- **Name:** Hero
+	- **Description:** The character the user plays as
+	- **Base Class:** Character
 	- **Class Attributes:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
+		- **Name:** mGold
+			- **Descrition:** Currencey for Hero
+			- **Type:** int
+			- **Range:** any integer value
+		- **Name:** mArmor
+			- **Description:** Gives Hero Armor
+			- **Type:** Armor
+			- **Range:** any Armor specified
+		- **Name:** healthLVL
+			- **Description:** Increase Hero health
+			- **Type:** int
+			- **Range:** any integer value
+		- **Name:** defenseLVL
+			- **Description:** increase damage absorbtion
+			- **Type:** int
+			- **Range:** any integer value
+		- **Name:** accLVL
+			- **Description:** Increse chance to hit
+			- **Type:** int
+			- **Range:** any integer value
+		- **Name:** strengthLVL
+			- **Description:** Buffs the Heros damage
+			- **Type:** int
+			- **Range:** any integer value
 	- **Class Operations:**
-		- **prototype:**
-			- **Description:**
+		- **prototype:** void takeDamage(float) override
+			- **Description:** How the Hero loses health
 			- **Pre-Conditions:**
+				- Hero class is made
 			- **Post-Conditions:**
-			- **Visibility:**
+				- Hero loses specified health
+			- **Visibility:** Public
+		- **prototype:** void fight(Character&, int) override
+			- **Description:** How characters fight
+			- **Pre-Conditions:**
+				- Hero and Enemy created
+			- **Post-Conditions:**
+				- The Hero and Enemy fight
+			- **Visibility:** Public
+		- **prototype:** void viewStats()
+			- **Description:** Shows Heros Stats
+			- **Pre-Conditions:**
+				- Hero is created
+			- **Post-Conditions:**
+				- Shows Heros stats on screen
+			- **Visibility:** Public
+		- **prototype:** Hero()
+			- **Description:** Default constructor
+			- **Pre-Conditions:**
+				- Hero created
+			- **Post-Conditions:**
+				- N/A
+			- **Visibility:** Public
+		- **prototype:** void initializeHero()
+			- **Description:** Sets Heros starting points
+			- **Pre-Conditions:**
+				- Hero is created
+			- **Post-Conditions:**
+				- Hero has starting points
+			- **Visibility:** Public
+		- **prototype:** AssignStartingPoints(int)
+			- **Description:** Assigns points where they are selected
+			- **Pre-Conditions:**
+				- Hero is created
+			- **Post-Conditions:**
+				- Hero has new starting stats
+			- **Visibility:** Public
+		- **prototype:** bool upgrade(int)
+			- **Description:** How the Hero upgrade later in the game
+			- **Pre-Conditions:**
+				- Hero is created
+			- **Post-Conditions:**
+				- Hero is given new stats
+			- **Visibility:** Public
+		- **prototype:** int viewgold()
+			- **Description:** Show the Heros gold
+			- **Pre-Conditions:**
+				- Hero is created
+			- **Post-Conditions:**
+				- Displays Heros current gold
+			- **Visibility:** Public
+
 
 - Class
-	- **Name:**
-	- **Description:**
-	- **Base Class:**
-	- **Class Attributes:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
+	- **Name:** Enemy
+	- **Description:** The character the user fights
+	- **Base Class:** Character
 	- **Class Operations:**
-		- **prototype:**
-			- **Description:**
+		- **prototype:** void takeDamage(float) override
+			- **Description:** How the Enemy loses health
 			- **Pre-Conditions:**
+				- Enemy is created
 			- **Post-Conditions:**
-			- **Visibility:**
+				- Decreases the Enemys Health
+			- **Visibility:** Public
+		- **prototype:** void fight(Character&, int attack) override
+			- **Description:**  How Enemys fight
+			- **Pre-Conditions:**
+				- Hero and Enemy is created
+			- **Post-Conditions:**
+				- The Hero and Enemy fight
+			- **Visibility:** Public
+		- **prototype:** Enemy()
+			- **Description:** Default constructor
+			- **Pre-Conditions:**
+				- Enemy is created
+			- **Post-Conditions:**
+				- N/A
+			- **Visibility:** Public
 
 - Class
-	- **Name:**
-	- **Description:**
-	- **Base Class:**
+	- **Name:** newGameClass
+	- **Description:** The state the game starts in
+	- **Base Class:** N/A
 	- **Class Attributes:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
-		- **Name:**
-			- **Description:**
-			- **Type:**
-			- **Range:**
+		- **Name:** count
+			- **Description:** Keeps track o fhow many choices the user makes
+			- **Type:** int
+			- **Range:** any integer value
 	- **Class Operations:**
-		- **prototype:**
-			- **Description:**
+		- **prototype:** newGameClass()
+			- **Description:** Default constructor
 			- **Pre-Conditions:**
+				- newGameClas is created
 			- **Post-Conditions:**
-			- **Visibility:**
+				- N/A
+			- **Visibility:** Public
+		- **prototype:** void draw(aie::Renderer2D* renderer, int timer, aie::Font* font)
+			- **Description:** Draws sprites
+			- **Pre-Conditions:**
+				- newGameClas is created
+			- **Post-Conditions:**
+				- Sprite on screen
+			- **Visibility:** Public
+		- **prototype:** void drawText(aie::Renderer2D* renderer, aie::Font* font)
+			- **Description:** Draws text on screen
+			- **Pre-Conditions:**
+				- newGameClas is created
+			- **Post-Conditions:**
+				- Text on screen
+			- **Visibility:** Public
+		- **prototype:** Hero StartGame(int&, Hero*&)
+			- **Description:** How the game starts
+			- **Pre-Conditions:**
+				- newGameClas is created
+			- **Post-Conditions:**
+				- Game is started
+			- **Visibility:** Public
 
 ## III. Source Code
 
